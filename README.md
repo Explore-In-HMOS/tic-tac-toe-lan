@@ -85,5 +85,5 @@ entry/src/main/ets/
 
 # LICENSE
 
-Snake is distributed under the terms of the MIT License.
+Tic-Tac-Toe LAN is distributed under the terms of the MIT License.
 See the [LICENSE](/LICENSE) for more information.
