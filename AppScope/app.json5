@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.hmosdemos.tictactoelan",
+    "bundleName": "com.hmosdemos.wearable.tick_tac_toe_lan",
     "vendor": "hmosdemos",
     "versionCode": 1000000,
     "versionName": "1.0.0",

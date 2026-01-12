@@ -13,7 +13,6 @@ interface PairResponse {
 @Component
 struct Index {
   @State pairAddressInput: string = '';
-  @State mode: 'host' | 'client' = 'client';
   @State pairAddress: string = '';
   @State game: GameState = new GameState();
   @State logs: Array<string> = ['hello'];
@@ -30,7 +29,7 @@ struct Index {
     initTCPServer(4567, async (request) => {
       if (request.url === '/pair') {
         this.pairAddress = request.body.trim();
-        this.logs.push('Pairing with ' + this.pairAddress)
+        this.logs.push(`Pairing with ${this.pairAddress}`)
         this.game = new GameState();
         this.paired = true;
         this.playerPen = dateRnd() > 0.5 ? 'X' : 'O';
@@ -43,32 +42,32 @@ struct Index {
           result: JSON.stringify({
             game: this.game.serialize(),
             me: this.playerPen
-          }),
+          })
         }
       }
 
       if (request.url === '/sync') {
-        this.logs.push('Syncing with ' + this.pairAddress)
+        this.logs.push(`Syncing with ${this.pairAddress}`)
         this.game = new GameState(JSON.parse(request.body));
         return {
           status: '200 OK',
-          result: '',
+          result: ''
         }
       }
 
-      this.logs.push('Unhandled request ' + request.url)
+      this.logs.push(`Unhandled request ${request.url}`)
 
       return {
         status: '200 OK',
-        result: `This is my mobile server.\n${JSON.stringify(request.url, null, 2)}`,
+        result: `This is my mobile server.\n${JSON.stringify(request.url, null, 2)}`
       }
     });
   }
 
   pair() {
-    this.logs.push('Sending pair request to' + this.pairAddressInput)
+    this.logs.push(`Sending pair request to ${this.pairAddressInput}`)
     const me = '' // Write other IP Address
-    this.session.post(this.pairAddressInput + '/pair', me)
+    this.session.post(`${this.pairAddressInput}/pair`, me)
       .then((response) => {
         this.pairAddress = this.pairAddressInput;
         this.paired = true;
@@ -85,8 +84,8 @@ struct Index {
   }
 
   sync() {
-    this.logs.push('Sending sync request to' + this.pairAddressInput)
-    this.session.post(this.pairAddress + '/sync', this.game.serialize())
+    this.logs.push(`Sending sync request to ${this.pairAddressInput}`)
+    this.session.post(`${this.pairAddress}/sync`, this.game.serialize())
       .then((response) => {
       })
       .catch((err: BusinessError) => {
@@ -101,7 +100,7 @@ struct Index {
   @Builder
   ShowResult() {
     Column() {
-      Text(this.game.winner + ' is winner!')
+      Text(`${this.game.winner} is winner!`)
         .fontSize(24).fontWeight(FontWeight.Bold).padding(8)
         .fontColor(this.game.winner === 'X' ? Color.Blue : Color.Red)
 
@@ -134,7 +133,7 @@ struct Index {
     }
     .position({
       bottom: -10,
-      left: 0,
+      left: 0
     })
     .justifyContent(FlexAlign.Start)
     .alignItems(HorizontalAlign.Center)
@@ -170,11 +169,14 @@ struct Index {
   PairScreen() {
     Scroll() {
       Column() {
-        TextInput({ text: $$this.pairAddressInput })
+        TextInput({ text: this.pairAddressInput })
           .margin({
             left: 20,
             right: 20,
             bottom: 10
+          })
+          .onChange(i => {
+            this.pairAddressInput = i.toString()
           })
           .fontSize(14)
         Button('Pair Now')
@@ -210,7 +212,7 @@ struct Index {
                         top: i1 === 0 && i2 !== 1 ? 20 : 0,
                         bottom: i1 === 2 && i2 !== 1 ? 20 : 0,
                         left: i2 === 0 && i1 !== 1 ? 20 : 0,
-                        right: i2 === 2 && i1 !== 1 ? 20 : 0,
+                        right: i2 === 2 && i1 !== 1 ? 20 : 0
                       })
                       .fontSize(28)
                   }
@@ -226,12 +228,12 @@ struct Index {
                     topLeft: i1 === 0 && i2 === 0 ? '100%' : 0,
                     topRight: i1 === 0 && i2 === 2 ? '100%' : 0,
                     bottomLeft: i1 === 2 && i2 === 0 ? '100%' : 0,
-                    bottomRight: i1 === 2 && i2 === 2 ? '100%' : 0,
+                    bottomRight: i1 === 2 && i2 === 2 ? '100%' : 0
                   })
 
                   .justifyContent(FlexAlign.Center)
                   .border({
-                    'color': Color.Gray,
+                    'color': Color.Gray
                   })
                   .borderWidth({
                     left: i2 !== 0 ? 2 : 0
@@ -242,7 +244,7 @@ struct Index {
             .width('100%')
             .height(i1 === 1 ? '32%' : '34%')
             .border({
-              'color': Color.Gray,
+              'color': Color.Gray
             })
             .borderWidth({
               top: i1 !== 0 ? 2 : 0

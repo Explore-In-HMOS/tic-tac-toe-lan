@@ -61,7 +61,7 @@ To test the multiplayer functionality on real devices, follow these steps:
 Both devices must be on the same local network. One device acts as the host server, while the other connects as a
 client using the host’s local IP address.
 
-## Directory Structure
+# Directory Structure
 
 ```
 entry/src/main/ets/
@@ -74,7 +74,7 @@ entry/src/main/ets/
 │       http_server.ts
 ├───pages
 │       Index.ets
-└─── 
+└───
 ```
 
 # Constraints and Restrictions
@@ -85,5 +85,5 @@ entry/src/main/ets/
 
 # LICENSE
 
-Snake is distributed under the terms of the MIT License.
+Tic Tac Toe LAN is distributed under the terms of the **MIT License**.
 See the [LICENSE](/LICENSE) for more information.
